@@ -1,18 +1,23 @@
 import { getPageSeoForMetadata } from "@/actions/page-seo-action";
 import type { Metadata } from "next";
 import { getServices } from "@/actions/service-action";
-import { Sparkles } from "lucide-react";
+import { Container } from "lucide-react";
 import { ServiceCard } from "@/components/sections/service-card";
+import { PageHero } from "@/components/sections/page-hero";
+import ProcessSection from "@/components/sections/process-section";
+import CtaBand from "@/components/sections/cta-band";
 import NoData from "@/components/no-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getPageSeoForMetadata("/services");
 
   return {
-    title: seo?.metaTitle ?? "Services",
-    description: seo?.metaDescription ?? "",
+    title: seo?.metaTitle ?? "Our Services",
+    description:
+      seo?.metaDescription ??
+      "Courier, cargo, air and sea freight, customs clearance and warehousing — logistics services for Nepal and the world.",
     openGraph: {
-      title: seo?.ogTitle ?? seo?.metaTitle ?? "Services",
+      title: seo?.ogTitle ?? seo?.metaTitle ?? "Our Services",
       description: seo?.ogDescription ?? seo?.metaDescription ?? "",
       images: seo?.ogImageKey ? [{ url: seo.ogImageKey }] : [],
     },
@@ -24,57 +29,33 @@ export default async function ServicesPage() {
   const activeServices = services.filter((s) => s.isActive);
 
   return (
-    <section className="relative overflow-hidden">
-      {/* Hero */}
-      <div className="relative bg-primarymain pt-24 pb-16 sm:pt-32 sm:pb-24">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-indigo-600/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-emerald-600/10 blur-3xl" />
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
-              backgroundSize: "40px 40px",
-            }}
-          />
-        </div>
+    <div className="min-h-screen bg-[#F5F7FA]">
+      <PageHero
+        eyebrow="Our Services"
+        icon={Container}
+        title={
+          <>
+            Services we offer to{" "}
+            <span className="text-secondarymain">our customers</span>
+          </>
+        }
+        description="Every service runs through the same network and the same tracking system — whether it's an envelope to Ilam or a container from Guangzhou."
+      />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/80 ring-1 ring-inset ring-white/10">
-              <Sparkles className="h-3.5 w-3.5" />
-              Services
-            </span>
-
-            <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Services built for{" "}
-              <span className="text-white/80">
-                growth
-              </span>
-            </h1>
-
-            <p className="mt-6 text-lg leading-8 text-foreground">
-              Professional solutions crafted to elevate your digital presence
-              and drive measurable business results.
-            </p>
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+        {activeServices.length > 0 ? (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {activeServices.map((service, index) => (
+              <ServiceCard key={service.id} service={service} index={index} />
+            ))}
           </div>
-        </div>
-      </div>
+        ) : (
+          <NoData title="services" />
+        )}
+      </section>
 
-      {/* Services Grid */}
-      <div className="relative bg-slate-50 py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {activeServices.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2">
-              {activeServices.map((service, index) => (
-                <ServiceCard key={service.id} service={service} index={index} />
-              ))}
-            </div>
-          ) : (
-            <NoData title="services" />
-          )}
-        </div>
-      </div>
-    </section>
+      <ProcessSection />
+      <CtaBand />
+    </div>
   );
 }

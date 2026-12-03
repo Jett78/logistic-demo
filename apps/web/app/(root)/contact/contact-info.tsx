@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { FALLBACK_ADDRESS, FALLBACK_EMAIL, FALLBACK_PHONE } from "@/lib/site";
 
 interface ContactInfoProps {
   companyInfo: {
@@ -15,10 +16,10 @@ interface ContactInfoProps {
 }
 
 const ContactInfo = ({ companyInfo }: ContactInfoProps) => {
-  const phoneNumber = companyInfo?.phoneNumber || "+977-9800000000";
-  const email = companyInfo?.email || "info@nextjs.com";
-  const address = companyInfo?.address || "Kathmandu, Nepal";
-  const whatsappNumber = companyInfo?.whatsappNumber || "+977-9800000000";
+  const phoneNumber = companyInfo?.phoneNumber || FALLBACK_PHONE;
+  const email = companyInfo?.email || FALLBACK_EMAIL;
+  const address = companyInfo?.address || FALLBACK_ADDRESS;
+  const whatsappNumber = companyInfo?.whatsappNumber || FALLBACK_PHONE;
 
   const item = [
     {

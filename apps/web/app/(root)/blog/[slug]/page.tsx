@@ -78,7 +78,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     <article className="min-h-screen bg-background">
       {/* Hero */}
       <div className="relative bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(120,119,198,0.12),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(249,115,22,0.14),transparent)]" />
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative">
           <BackButton />
 
@@ -107,7 +107,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Image */}
       {imageUrl && (
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
-          <figure className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-gray-900/5">
+          <figure className="overflow-hidden rounded-2xl shadow-xs ring-1 ring-gray-900/5">
             <Image
               src={imageUrl}
               alt={blog.title}
@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Content */}
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div
-          className="prose prose-lg prose-gray prose-headings:font-bold prose-headings:tracking-tight prose-a:text-indigo-600 prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl"
+          className="prose prose-lg prose-gray prose-headings:font-bold prose-headings:tracking-tight prose-a:text-secondarymain prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl"
           dangerouslySetInnerHTML={{
             __html: blog.description || "<p>No content available.</p>",
           }}

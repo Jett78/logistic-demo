@@ -30,7 +30,7 @@ const ContactForm = () => {
         icon: "success",
         title: "Message Sent!",
         text: "Thank you! Your inquiry has been submitted successfully.",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#f97316",
         confirmButtonText: "OK",
       });
     } catch {
@@ -38,7 +38,7 @@ const ContactForm = () => {
         icon: "error",
         title: "Oops...",
         text: "Something went wrong. Please try again.",
-        confirmButtonColor: "#4f46e5",
+        confirmButtonColor: "#f97316",
         confirmButtonText: "OK",
       });
     } finally {
@@ -59,7 +59,7 @@ const ContactForm = () => {
             name="name"
             value={formData.name}
             onChange={handleChange}
-            className="w-full outline-none px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#4f46e5] focus:ring-2 focus:ring-[#4f46e5]/20 text-sm transition-all duration-200 placeholder:text-gray-400"
+            className="w-full outline-none px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-secondarymain focus:ring-2 focus:ring-secondarymain/20 text-sm transition-all duration-200 placeholder:text-gray-400"
             placeholder="John Doe"
             required
             maxLength={30}
@@ -74,7 +74,7 @@ const ContactForm = () => {
             name="email"
             value={formData.email}
             onChange={handleChange}
-            className="w-full outline-none px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#4f46e5] focus:ring-2 focus:ring-[#4f46e5]/20 text-sm transition-all duration-200 placeholder:text-gray-400"
+            className="w-full outline-none px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-secondarymain focus:ring-2 focus:ring-secondarymain/20 text-sm transition-all duration-200 placeholder:text-gray-400"
             placeholder="john@example.com"
             required
             maxLength={50}
@@ -90,7 +90,7 @@ const ContactForm = () => {
           name="phone"
           value={formData.phone}
           onChange={handleChange}
-          className="w-full outline-none px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#4f46e5] focus:ring-2 focus:ring-[#4f46e5]/20 text-sm transition-all duration-200 placeholder:text-gray-400"
+          className="w-full outline-none px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-secondarymain focus:ring-2 focus:ring-secondarymain/20 text-sm transition-all duration-200 placeholder:text-gray-400"
           placeholder="9812345678"
           required
           maxLength={10}
@@ -107,7 +107,7 @@ const ContactForm = () => {
           onChange={handleChange}
           rows={5}
           placeholder="Tell us about your requirements or questions..."
-          className="w-full outline-none px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-[#4f46e5] focus:ring-2 focus:ring-[#4f46e5]/20 text-sm transition-all duration-200 resize-none placeholder:text-gray-400"
+          className="w-full outline-none px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50/50 focus:bg-white focus:border-secondarymain focus:ring-2 focus:ring-secondarymain/20 text-sm transition-all duration-200 resize-none placeholder:text-gray-400"
           required
           maxLength={500}
         />

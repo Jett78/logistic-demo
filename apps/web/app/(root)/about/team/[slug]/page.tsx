@@ -33,20 +33,20 @@ export default async function TeamMemberPage({ params }: PageProps) {
   if (!member) notFound();
 
   return (
-    <section className="py-24 sm:py-32 bg-slate-50 min-h-screen">
+    <section className="min-h-screen bg-[#F5F7FA] pt-36 pb-24 sm:pt-44">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/about"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-primarymain transition-colors mb-12"
+          className="mb-10 inline-flex items-center gap-2 text-sm font-semibold text-gray-500 transition-colors hover:text-primarymain"
         >
           <ArrowLeft className="size-4" />
           Back to About
         </Link>
 
-        <div className="bg-white rounded-3xl shadow-sm ring-1 ring-gray-950/5 overflow-hidden">
+        <div className="overflow-hidden rounded-3xl bg-white shadow-xs ring-1 ring-gray-950/5">
           <div className="grid gap-0 lg:grid-cols-2">
-            {/* Profile Picture - Right Side (visually on larger screens) */}
-            <div className="relative bg-gradient-to-br from-primarymain to-indigo-700 p-12 lg:p-16 flex items-center justify-center order-1 lg:order-2">
+            {/* Profile Picture */}
+            <div className="relative order-1 flex items-center justify-center bg-linear-to-br from-primarymain to-primarymain/85 p-12 lg:order-2 lg:p-16">
               <div className="relative">
                 {member.avatar ? (
                   <Image
@@ -54,10 +54,10 @@ export default async function TeamMemberPage({ params }: PageProps) {
                     alt={member.name}
                     width={288}
                     height={288}
-                    className="size-64 sm:size-72 rounded-2xl object-cover ring-4 ring-white/20 shadow-2xl"
+                    className="size-64 rounded-2xl object-cover ring-4 ring-white/20 shadow-xs sm:size-72"
                   />
                 ) : (
-                  <div className="size-64 sm:size-72 rounded-2xl bg-white/10 flex items-center justify-center text-white font-bold text-7xl ring-4 ring-white/20 shadow-2xl">
+                  <div className="flex size-64 items-center justify-center rounded-2xl bg-white/10 text-7xl font-bold text-white ring-4 ring-white/20 shadow-xs sm:size-72">
                     {member.name.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -67,7 +67,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
                     href={member.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute -bottom-3 -right-3 size-12 bg-green-500 rounded-xl flex items-center justify-center text-white shadow-lg hover:bg-green-600 transition-colors"
+                    className="absolute -right-3 -bottom-3 flex size-12 items-center justify-center rounded-xl bg-secondarymain text-white shadow-xs transition-colors"
                   >
                     <MessageCircle className="size-6" />
                   </a>
@@ -75,21 +75,21 @@ export default async function TeamMemberPage({ params }: PageProps) {
               </div>
             </div>
 
-            {/* Message - Left Side (visually on larger screens) */}
-            <div className="p-12 lg:p-16 flex flex-col justify-center order-2 lg:order-1">
+            {/* Message */}
+            <div className="order-2 flex flex-col justify-center p-10 lg:order-1 lg:p-14">
               <div>
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900">
+                <h1 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
                   {member.name}
                 </h1>
 
                 {member.designation && (
-                  <p className="mt-2 text-lg font-semibold text-primarymain">
+                  <p className="mt-2 text-lg font-semibold text-secondarymain">
                     {member.designation}
                   </p>
                 )}
 
                 {member.joinedDate && (
-                  <div className="mt-4 flex items-center gap-2 text-sm text-slate-400">
+                  <div className="mt-4 flex items-center gap-2 text-sm text-gray-400">
                     <Calendar className="size-4" />
                     <span>
                       Joined{" "}
@@ -104,8 +104,8 @@ export default async function TeamMemberPage({ params }: PageProps) {
 
               {member.message && (
                 <div className="mt-8">
-                  <div className="w-12 h-1 rounded-full bg-primarymain mb-6" />
-                  <p className="text-base leading-relaxed text-slate-600 whitespace-pre-line">
+                  <div className="mb-6 h-1 w-12 rounded-full bg-secondarymain" />
+                  <p className="leading-relaxed whitespace-pre-line text-gray-500">
                     {member.message}
                   </p>
                 </div>
