@@ -50,3 +50,15 @@ export interface TeamMemberFormProps {
 export interface ServiceFormProps {
   service?: import("./service").Service;
 }
+
+export interface CoverageAreaFormProps {
+  coverageArea?: import("./coverage-area").CoverageArea;
+}
+
+export interface LogisticsCategoryFormProps {
+  logisticsCategory?: import("./logistics-category").LogisticsCategory;
+}
+
+export interface LogisticRouteFormProps {
+  route?: import("./route").LogisticRoute;
+}

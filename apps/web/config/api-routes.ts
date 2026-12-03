@@ -22,4 +22,8 @@ export const API_ROUTES = {
   PERMISSION: `${API_BASE_URL}/permissions`,
   NAVIGATION: `${API_BASE_URL}/navigation`,
   BRAND: `${API_BASE_URL}/brands`,
+  COVERAGE_AREA: `${API_BASE_URL}/coverage-areas`,
+  LOGISTICS_CATEGORY: `${API_BASE_URL}/logistics-categories`,
+  ROUTE: `${API_BASE_URL}/routes`,
+  QUOTE_REQUEST: `${API_BASE_URL}/quote-requests`,
 } as const;

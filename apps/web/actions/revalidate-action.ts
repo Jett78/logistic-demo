@@ -52,3 +52,19 @@ export async function revalidateNavigation() {
 export async function revalidateBrands() {
   revalidateTag("brands", "max");
 }
+
+export async function revalidateCoverageAreas() {
+  revalidateTag("coverage-areas", "max");
+}
+
+export async function revalidateLogisticsCategories() {
+  revalidateTag("logistics-categories", "max");
+}
+
+export async function revalidateRoutes() {
+  revalidateTag("routes", "max");
+}
+
+export async function revalidateQuoteRequests() {
+  revalidateTag("quote-requests", "max");
+}
