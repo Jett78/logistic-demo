@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { QueryProvider } from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
@@ -11,11 +11,6 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const [seo, company] = await Promise.all([
@@ -52,7 +47,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={cn("scroll-smooth", "font-sans", geist.variable)}>
-      <body className={`${montserrat.variable} ${montserrat.className} antialiased`}>
+      <body className={`${geist.className} antialiased`}>
         {seo?.gtmContainerId && (
           <GoogleTagManager gtmId={seo.gtmContainerId} />
         )}

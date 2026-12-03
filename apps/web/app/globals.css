@@ -5,15 +5,19 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-primarymain: #4f46e5;
-  --color-secondarymain: #10b981;
+  /* Design palette defaults: deep navy + vivid orange.
+     These are only fallbacks — ThemeStyles overrides them at runtime with
+     the Company Profile colours (primaryColor / secondaryColor /
+     textForeground) set in the dashboard. */
+  --color-primarymain: #0b2447;
+  --color-secondarymain: #f97316;
   --color-textforeground: #0f172a;
 }
 
 @layer base {
   :root {
-    --primarymain: #4f46e5;
-    --secondarymain: #10b981;
+    --primarymain: #0b2447;
+    --secondarymain: #f97316;
     --background: 210 20% 98%;
     --foreground: 222.2 84% 4.9%;
     --card: 0 0% 100%;

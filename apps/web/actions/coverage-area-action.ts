@@ -26,6 +26,7 @@ export async function getCoverageAreas(params?: {
   take?: number;
   search?: string;
   type?: string;
+  isActive?: boolean;
 }): Promise<CoverageAreasResult> {
   try {
     const searchParams = new URLSearchParams();
@@ -34,6 +35,8 @@ export async function getCoverageAreas(params?: {
     else searchParams.set("take", "10");
     if (params?.search) searchParams.set("search", params.search);
     if (params?.type) searchParams.set("type", params.type);
+    if (params?.isActive !== undefined)
+      searchParams.set("isActive", String(params.isActive));
 
     const query = searchParams.toString();
     const url = query ? `${API_ROUTES.COVERAGE_AREA}?${query}` : API_ROUTES.COVERAGE_AREA;
