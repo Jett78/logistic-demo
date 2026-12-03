@@ -1,21 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-const stats = [
-  { value: "100K+", label: "Developers" },
-  { value: "5K+", label: "GitHub Stars" },
-  { value: "50+", label: "Plugins" },
-  { value: "<50ms", label: "Cold Start" },
-];
+import { HOMEPAGE_STATS } from "@/lib/site";
 
 export default function StatsSection() {
   return (
     <section className="relative overflow-hidden bg-primarymain py-20">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(120,119,198,0.15),transparent)]" />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
+      <div
+        className="absolute inset-0 opacity-[0.05]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, white 1.5px, transparent 0)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4">
-          {stats.map((stat, i) => (
+          {HOMEPAGE_STATS.map((stat, i) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 20 }}
@@ -24,10 +25,12 @@ export default function StatsSection() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              <div className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
                 {stat.value}
               </div>
-              <div className="mt-2 text-sm font-medium text-white">{stat.label}</div>
+              <div className="mt-2 text-sm font-medium text-white/60">
+                {stat.label}
+              </div>
             </motion.div>
           ))}
         </div>

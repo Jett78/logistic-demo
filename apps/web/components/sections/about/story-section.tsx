@@ -1,55 +1,73 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Code2, ArrowRight } from "lucide-react";
+import { Compass, Target } from "lucide-react";
+import { HERO_IMAGES } from "@/lib/site";
 
 export default function StorySection() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
+        <div className="grid items-center gap-14 lg:grid-cols-2">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 ring-1 ring-inset ring-indigo-500/20">
-              <Code2 className="h-3.5 w-3.5" />
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
               Our Story
-            </span>
-
-            <h2 className="mt-8 text-4xl font-extrabold  text-gray-900 sm:text-5xl">
-              We build tools
-              <span className="block text-primarymain">Developers love.</span>
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+              Built in Nepal,{" "}
+              <span className="text-secondarymain">moving cargo worldwide</span>
             </h2>
 
-            <div className="mt-8 space-y-5 text-base leading-relaxed text-foreground">
+            <div className="mt-7 space-y-5 leading-relaxed text-gray-500">
               <p>
-                Born out of frustration with repetitive boilerplate setup, Next.js Boilerplate
-                started as an internal tool. We were tired of spending weeks on authentication,
-                database schemas, and deployment configs before writing a single feature.
+                We started with a simple frustration: importers and online
+                sellers in Nepal had to chase five different people to find
+                out where one shipment was. A courier for the valley, a
+                transporter for the highway, a broker at the border, an agent
+                overseas — and no one who could answer for the whole journey.
               </p>
               <p>
-                So we built the template we always wished existed — opinionated enough to
-                make decisions for you, flexible enough to get out of your way.
+                So we built the company we wished existed. Domestic courier
+                and cargo, international air and sea freight, customs
+                clearance and warehousing now sit under one roof, run by one
+                team — from our Kathmandu hub, through the Birgunj dry port
+                and Tribhuvan International Airport, to partner offices
+                across Asia, the Gulf and beyond.
               </p>
               <p>
-                Today, it powers hundreds of production apps worldwide, from side projects
-                to enterprise dashboards.
+                Every confirmed shipment carries a tracking code and a named
+                person responsible for it. That&apos;s the whole idea: one
+                shipment, one team, one answer.
               </p>
             </div>
 
-            <div className="mt-10 flex items-center gap-6">
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-gray-900 transition-colors hover:text-indigo-600"
-              >
-                View source on GitHub
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
+            <div className="mt-9 grid gap-5 sm:grid-cols-2">
+              <div className="rounded-2xl bg-[#F5F7FA] p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondarymain/10">
+                  <Target className="h-5 w-5 text-secondarymain" />
+                </span>
+                <h3 className="mt-4 font-bold text-gray-900">Our Mission</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-gray-500">
+                  Make shipping from Nepal simple, transparent and trackable
+                  for every business, whatever its size.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[#F5F7FA] p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondarymain/10">
+                  <Compass className="h-5 w-5 text-secondarymain" />
+                </span>
+                <h3 className="mt-4 font-bold text-gray-900">Our Vision</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-gray-500">
+                  To be the logistics partner Nepali businesses name first —
+                  at home in all 77 districts, at ease in every major port.
+                </p>
+              </div>
             </div>
           </motion.div>
 
@@ -60,26 +78,23 @@ export default function StorySection() {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="relative rounded-2xl bg-gray-950 p-8 shadow-2xl ring-1 ring-white/10">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="h-3 w-3 rounded-full bg-red-500/80" />
-                <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
-                <div className="h-3 w-3 rounded-full bg-green-500/80" />
-                <span className="ml-3 text-xs text-slate-500 font-mono">terminal</span>
+            <div className="relative h-120 overflow-hidden rounded-3xl shadow-xs">
+              <Image
+                src={HERO_IMAGES.truck}
+                alt="Our truck fleet on the highway"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-primarymain/55 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 rounded-2xl bg-white/90 px-5 py-4 shadow-xs backdrop-blur-sm">
+                <p className="text-xs font-semibold text-gray-500">
+                  Head office &amp; hub
+                </p>
+                <p className="text-sm font-extrabold text-primarymain">
+                  Kathmandu · Birgunj · TIA Cargo
+                </p>
               </div>
-              <pre className="font-mono text-sm leading-relaxed text-slate-300 overflow-x-auto">
-                <code>
-                  <span className="text-slate-500">$</span> <span className="text-emerald-400">npx</span> create-nextjs-app my-project{"\n"}
-                  <span className="text-slate-500">$</span> <span className="text-emerald-400">cd</span> my-project{"\n"}
-                  <span className="text-slate-500">$</span> <span className="text-emerald-400">pnpm</span> dev{"\n"}
-                  {"\n"}
-                  <span className="text-slate-500">  ➜</span> <span className="text-white">Ready</span> in <span className="text-yellow-400">1.2s</span>{"\n"}
-                  <span className="text-slate-500">  ➜</span> Network: <span className="text-blue-400">http://localhost:3000</span>
-                </code>
-              </pre>
             </div>
-
-            <div className="absolute -bottom-4 -right-4 h-32 w-32 rounded-2xl bg-indigo-500/10 ring-1 ring-indigo-500/20 -z-10" />
           </motion.div>
         </div>
       </div>

@@ -1,92 +1,79 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Layers, Lock, Database, Zap, Code2, Globe } from "lucide-react";
-import PageHeader from "@/components/ui/page-header";
+import { Eye, Handshake, HeartHandshake, Leaf, ShieldCheck, Timer } from "lucide-react";
+import { SectionHeading } from "@/components/sections/page-hero";
 
-const features = [
+const values = [
   {
-    icon: Layers,
-    title: "Monorepo Architecture",
+    icon: Eye,
+    title: "Transparency First",
     description:
-      "Turborepo-powered workspace with shared packages. Write once, use everywhere — types, utilities, UI components.",
-    color: "from-violet-500 to-purple-600",
+      "Itemised quotes, published route rates and a tracking timeline the customer can see — no hidden charges, no vague answers.",
   },
   {
-    icon: Lock,
-    title: "Authentication",
+    icon: Timer,
+    title: "Time Is Cargo",
     description:
-      "Secure, session-based auth with Better Auth. Social logins, email verification, and role-based access built in.",
-    color: "from-emerald-500 to-teal-600",
+      "A day of delay costs our customers money. We plan lanes, cut-off times and buffers around that fact.",
   },
   {
-    icon: Database,
-    title: "Database Layer",
+    icon: ShieldCheck,
+    title: "Handle With Care",
     description:
-      "Prisma ORM with PostgreSQL. Type-safe queries, automated migrations, and seed scripts ready to go.",
-    color: "from-blue-500 to-cyan-600",
+      "Segregated fragile handling, careful loading order and honest insurance guidance for valuable goods.",
   },
   {
-    icon: Zap,
-    title: "API Backend",
+    icon: Handshake,
+    title: "One Point of Contact",
     description:
-      "NestJS REST API with modular architecture. Guards, interceptors, DTOs, and Swagger docs out of the box.",
-    color: "from-amber-500 to-orange-600",
+      "One named person answers for your shipment end to end — you never repeat your story to a new agent.",
   },
   {
-    icon: Code2,
-    title: "Full Type Safety",
+    icon: HeartHandshake,
+    title: "Built on Relationships",
     description:
-      "TypeScript end-to-end with shared types between client and server. Catch bugs before they happen.",
-    color: "from-rose-500 to-pink-600",
+      "Salaried riders, long-term carrier partners and customers who have shipped with us for years.",
   },
   {
-    icon: Globe,
-    title: "SEO & Performance",
+    icon: Leaf,
+    title: "Responsible Operations",
     description:
-      "Metadata API, Open Graph, sitemaps, structured data. Core Web Vitals optimized from day one.",
-    color: "from-sky-500 to-blue-600",
+      "Consolidated loads and planned routes mean fewer half-empty trips — better for costs and for the road.",
   },
 ];
 
 export default function FeaturesSection() {
   return (
-    <section className="relative py-24 sm:py-32 bg-gray-50">
+    <section className="bg-[#F5F7FA] py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          <PageHeader
-            subtitle="Features"
-            title="Everything you need. Nothing you don't."
-            desc="Batteries-included without the bloat. Every tool is chosen for a reason, and every default is intentional."
-          />
-        </motion.div>
+        <SectionHeading
+          eyebrow="Our Values"
+          title="What drives every shipment we handle"
+          description="The principles behind the routes, the rates and the way we answer the phone."
+        />
 
-        <div className="mx-auto mt-16 max-w-5xl">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((feature, i) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08, duration: 0.4 }}
-                viewport={{ once: true }}
-                className="group relative rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-900/5 transition-all hover:shadow-lg hover:shadow-gray-200/50 hover:-translate-y-0.5"
-              >
-                <div className={`mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${feature.color} text-white shadow-lg shadow-gray-200`}>
-                  <feature.icon className="h-5 w-5" />
-                </div>
-                <h3 className="text-base font-semibold text-gray-900">{feature.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-gray-500">
-                  {feature.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+        <div className="mx-auto mt-14 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {values.map((value, i) => (
+            <motion.div
+              key={value.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+              viewport={{ once: true }}
+              className="rounded-2xl bg-white p-8 shadow-xs ring-1 ring-gray-950/5 transition-all hover:-translate-y-0.5 hover:shadow-xs"
+            >
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primarymain/5 text-primarymain">
+                <value.icon className="h-6 w-6" />
+              </span>
+              <h3 className="mt-5 text-base font-bold text-gray-900">
+                {value.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                {value.description}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

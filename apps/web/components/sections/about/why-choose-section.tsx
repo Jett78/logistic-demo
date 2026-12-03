@@ -1,62 +1,68 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Sparkles } from "lucide-react";
+import { Check } from "lucide-react";
 
 const reasons = [
   {
-    title: "Opinionated Defaults",
-    description: "We made the hard choices so you don't have to. Every tool, every pattern — deliberately chosen.",
+    title: "In-House Customs Team",
+    description:
+      "Classification, duty assessment and filing handled by our own brokers at TIA and the India border — not outsourced, not guessed.",
   },
   {
-    title: "Zero Config Deploy",
-    description: "Push to GitHub, deploy to Vercel. CI/CD, environment variables, and preview deploys work out of the box.",
+    title: "Own Fleet & Hub Network",
+    description:
+      "Trucks and riders on the main corridors, with a Kathmandu hub for sorting, storage and fulfilment.",
   },
   {
-    title: "Type-Safe End-to-End",
-    description: "Shared types between frontend and backend. Refactor with confidence across the entire stack.",
+    title: "COD You Can Reconcile",
+    description:
+      "Cash on delivery collected at the door and settled on a clear weekly statement for online sellers.",
   },
   {
-    title: "Production Ready",
-    description: "Error handling, logging, rate limiting, CORS — the stuff you'd spend days setting up is already done.",
+    title: "Weekly International Consolidations",
+    description:
+      "Regular air consolidations on our China and Gulf lanes keep rates down and schedules predictable.",
   },
   {
-    title: "Modular by Design",
-    description: "Remove what you don't need. Add what you do. Every piece is independent and replaceable.",
+    title: "Proof at Every Step",
+    description:
+      "Scan on pickup, status at every hub, and proof of delivery at the end — all on one tracking timeline.",
   },
   {
-    title: "Community Driven",
-    description: "Open source, actively maintained, and shaped by the developers who use it daily.",
+    title: "Support That Knows Your File",
+    description:
+      "A support line answered by people who can actually read your shipment file and act on it.",
   },
 ];
 
 export default function WhyChooseSection() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-16 lg:grid-cols-5 lg:items-start">
+        <div className="grid gap-12 lg:grid-cols-5 lg:items-start">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="lg:col-span-2 lg:sticky lg:top-24"
+            className="lg:col-span-2 lg:sticky lg:top-36"
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 ring-1 ring-inset ring-indigo-500/20">
-              <Sparkles className="h-3.5 w-3.5" />
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
               Why Us
-            </span>
-            <h2 className="mt-6 text-2xl font-extrabold  text-gray-900 sm:text-4xl">
-              Built by Developers,
-              <span className="block text-primarymain">For Developers.</span>
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+              The full chain,{" "}
+              <span className="text-secondarymain">one point of contact</span>
             </h2>
-            <p className="mt-6 text-base leading-7 text-gray-600">
-              We&apos;ve been where you are — staring at a blank project, configuring
-              the same tools for the hundredth time. That&apos;s exactly why this exists.
+            <p className="mt-5 leading-relaxed text-gray-500">
+              Freight is easy to promise and hard to coordinate. These are the
+              capabilities we run in-house so that nothing about your shipment
+              becomes somebody else&apos;s problem.
             </p>
           </motion.div>
 
-          <div className="lg:col-span-3 space-y-4">
+          <div className="space-y-4 lg:col-span-3">
             {reasons.map((reason, i) => (
               <motion.div
                 key={reason.title}
@@ -64,14 +70,16 @@ export default function WhyChooseSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.07, duration: 0.4 }}
                 viewport={{ once: true }}
-                className="group relative rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-indigo-200 hover:shadow-md hover:shadow-indigo-50"
+                className="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-950/5 transition-all hover:shadow-xs"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 ring-1 ring-inset ring-indigo-500/20 transition-colors group-hover:bg-indigo-100">
-                    <Check className="h-4 w-4 text-indigo-600" />
-                  </div>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondarymain/10">
+                    <Check className="h-4 w-4 text-secondarymain" />
+                  </span>
                   <div>
-                    <h3 className="text-base font-semibold text-gray-900">{reason.title}</h3>
+                    <h3 className="text-base font-bold text-gray-900">
+                      {reason.title}
+                    </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-gray-500">
                       {reason.description}
                     </p>
