@@ -92,6 +92,13 @@
       "when": 1785920614566,
       "tag": "0012_regular_molten_man",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796291472921,
+      "tag": "0013_add_logistics_tables",
+      "breakpoints": true
     }
   ]
 }

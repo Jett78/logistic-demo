@@ -1,4 +1,4 @@
-import { pgTable, serial, varchar, timestamp, text, boolean, integer, uuid, index, pgEnum } from 'drizzle-orm/pg-core';
+import { pgTable, serial, varchar, timestamp, date, numeric, text, boolean, integer, uuid, index, pgEnum } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 
 export const userRoleEnum = pgEnum('user_role', ['super_admin', 'admin', 'manager', 'customer']);
@@ -411,4 +411,173 @@ export const brands = pgTable('brands', {
 }, (table) => ({
   sortOrderIdx: index('brands_sort_order_idx').on(table.sortOrder),
   isActiveIdx: index('brands_is_active_idx').on(table.isActive),
+}));
+
+// ─── Logistics ───
+export const coverageAreaTypeEnum = pgEnum('coverage_area_type', ['DOMESTIC', 'INTERNATIONAL']);
+export const routeModeEnum = pgEnum('route_mode', ['ROAD', 'AIR', 'SEA', 'COURIER', 'MULTIMODAL']);
+export const routeStatusEnum = pgEnum('route_status', ['draft', 'active', 'expired', 'closed']);
+export const quoteRequestTypeEnum = pgEnum('quote_request_type', ['DOMESTIC', 'INTERNATIONAL']);
+export const quoteRequestStatusEnum = pgEnum('quote_request_status', ['NEW', 'QUOTED', 'CONFIRMED', 'PICKED_UP', 'IN_TRANSIT', 'OUT_FOR_DELIVERY', 'DELIVERED', 'CANCELLED']);
+
+export const coverageAreas = pgTable('coverage_areas', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  name: varchar('name', { length: 255 }).notNull(),
+  slug: varchar('slug', { length: 500 }).notNull().unique(),
+  type: coverageAreaTypeEnum('type').default('DOMESTIC').notNull(),
+  region: varchar('region', { length: 255 }),
+  imageKey: varchar('image_key', { length: 500 }),
+  transitTime: varchar('transit_time', { length: 255 }),
+  deliveryDays: integer('delivery_days'),
+  codAvailable: boolean('cod_available').default(false).notNull(),
+  description: text('description'),
+  sortOrder: integer('sort_order').default(0).notNull(),
+  isActive: boolean('is_active').default(true).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  slugIdx: index('coverage_areas_slug_idx').on(table.slug),
+  typeIdx: index('coverage_areas_type_idx').on(table.type),
+  sortOrderIdx: index('coverage_areas_sort_order_idx').on(table.sortOrder),
+}));
+
+export const logisticsCategories = pgTable('logistics_categories', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  name: varchar('name', { length: 255 }).notNull(),
+  slug: varchar('slug', { length: 500 }).notNull().unique(),
+  description: text('description'),
+  icon: varchar('icon', { length: 100 }),
+  imageKey: varchar('image_key', { length: 500 }),
+  sortOrder: integer('sort_order').default(0).notNull(),
+  isActive: boolean('is_active').default(true).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  slugIdx: index('logistics_categories_slug_idx').on(table.slug),
+  sortOrderIdx: index('logistics_categories_sort_order_idx').on(table.sortOrder),
+}));
+
+export const routes = pgTable('routes', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  title: varchar('title', { length: 500 }).notNull(),
+  slug: varchar('slug', { length: 500 }).notNull().unique(),
+  originId: uuid('origin_id').notNull().references(() => coverageAreas.id, { onDelete: 'restrict' }),
+  destinationId: uuid('destination_id').notNull().references(() => coverageAreas.id, { onDelete: 'restrict' }),
+  categoryId: uuid('category_id').references(() => logisticsCategories.id, { onDelete: 'set null' }),
+  mode: routeModeEnum('mode').default('ROAD').notNull(),
+  transitTime: varchar('transit_time', { length: 255 }),
+  startingPricePerKg: numeric('starting_price_per_kg', { precision: 12, scale: 2 }),
+  minCharge: numeric('min_charge', { precision: 12, scale: 2 }),
+  currency: varchar('currency', { length: 10 }).default('NPR').notNull(),
+  codAvailable: boolean('cod_available').default(false).notNull(),
+  description: text('description'),
+  includedServices: text('included_services').array(),
+  featured: boolean('featured').default(false).notNull(),
+  status: routeStatusEnum('status').default('draft').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  slugIdx: index('routes_slug_idx').on(table.slug),
+  originIdx: index('routes_origin_idx').on(table.originId),
+  destinationIdx: index('routes_destination_idx').on(table.destinationId),
+  categoryIdx: index('routes_category_idx').on(table.categoryId),
+  statusIdx: index('routes_status_idx').on(table.status),
+  featuredIdx: index('routes_featured_idx').on(table.featured),
+}));
+
+export const quoteRequests = pgTable('quote_requests', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  trackingCode: varchar('tracking_code', { length: 50 }).unique(),
+  type: quoteRequestTypeEnum('type').default('DOMESTIC').notNull(),
+  origin: varchar('origin', { length: 255 }).notNull(),
+  destination: varchar('destination', { length: 255 }).notNull(),
+  originCoverageId: uuid('origin_coverage_id').references(() => coverageAreas.id, { onDelete: 'set null' }),
+  destinationCoverageId: uuid('destination_coverage_id').references(() => coverageAreas.id, { onDelete: 'set null' }),
+  categoryId: uuid('category_id').references(() => logisticsCategories.id, { onDelete: 'set null' }),
+  routeId: uuid('route_id').references(() => routes.id, { onDelete: 'set null' }),
+  cargoType: varchar('cargo_type', { length: 255 }),
+  weightKg: numeric('weight_kg', { precision: 10, scale: 2 }),
+  dimensions: varchar('dimensions', { length: 255 }),
+  pieces: integer('pieces'),
+  readyDate: date('ready_date'),
+  codAmount: numeric('cod_amount', { precision: 12, scale: 2 }),
+  incoterm: varchar('incoterm', { length: 50 }),
+  cargoValue: numeric('cargo_value', { precision: 14, scale: 2 }),
+  cargoCurrency: varchar('cargo_currency', { length: 10 }).default('NPR').notNull(),
+  customsHelpNeeded: boolean('customs_help_needed').default(false).notNull(),
+  senderName: varchar('sender_name', { length: 255 }).notNull(),
+  senderPhone: varchar('sender_phone', { length: 50 }).notNull(),
+  senderEmail: varchar('sender_email', { length: 255 }),
+  senderCompany: varchar('sender_company', { length: 255 }),
+  pickupAddress: text('pickup_address'),
+  deliveryAddress: text('delivery_address'),
+  notes: text('notes'),
+  status: quoteRequestStatusEnum('status').default('NEW').notNull(),
+  adminNotes: text('admin_notes'),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  trackingCodeIdx: index('quote_requests_tracking_code_idx').on(table.trackingCode),
+  statusIdx: index('quote_requests_status_idx').on(table.status),
+  typeIdx: index('quote_requests_type_idx').on(table.type),
+  categoryIdx: index('quote_requests_category_idx').on(table.categoryId),
+  routeIdx: index('quote_requests_route_idx').on(table.routeId),
+}));
+
+export const quoteRequestStatusHistory = pgTable('quote_request_status_history', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  quoteRequestId: uuid('quote_request_id').notNull().references(() => quoteRequests.id, { onDelete: 'cascade' }),
+  status: quoteRequestStatusEnum('status').notNull(),
+  notes: text('notes'),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  quoteRequestIdx: index('quote_request_status_history_request_idx').on(table.quoteRequestId),
+}));
+
+export const coverageAreasRelations = relations(coverageAreas, ({ many }) => ({
+  routesAsOrigin: many(routes, { relationName: 'routeOrigin' }),
+  routesAsDestination: many(routes, { relationName: 'routeDestination' }),
+  quoteRequests: many(quoteRequests),
+}));
+
+export const logisticsCategoriesRelations = relations(logisticsCategories, ({ many }) => ({
+  routes: many(routes),
+  quoteRequests: many(quoteRequests),
+}));
+
+export const routesRelations = relations(routes, ({ one, many }) => ({
+  origin: one(coverageAreas, {
+    fields: [routes.originId],
+    references: [coverageAreas.id],
+    relationName: 'routeOrigin',
+  }),
+  destination: one(coverageAreas, {
+    fields: [routes.destinationId],
+    references: [coverageAreas.id],
+    relationName: 'routeDestination',
+  }),
+  category: one(logisticsCategories, {
+    fields: [routes.categoryId],
+    references: [logisticsCategories.id],
+  }),
+  quoteRequests: many(quoteRequests),
+}));
+
+export const quoteRequestsRelations = relations(quoteRequests, ({ one, many }) => ({
+  category: one(logisticsCategories, {
+    fields: [quoteRequests.categoryId],
+    references: [logisticsCategories.id],
+  }),
+  route: one(routes, {
+    fields: [quoteRequests.routeId],
+    references: [routes.id],
+  }),
+  statusHistory: many(quoteRequestStatusHistory),
+}));
+
+export const quoteRequestStatusHistoryRelations = relations(quoteRequestStatusHistory, ({ one }) => ({
+  quoteRequest: one(quoteRequests, {
+    fields: [quoteRequestStatusHistory.quoteRequestId],
+    references: [quoteRequests.id],
+  }),
 }));

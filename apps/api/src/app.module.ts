@@ -24,6 +24,10 @@ import { RedirectModule } from './modules/redirect/redirect.module';
 import { PermissionModule } from './modules/permission/permission.module';
 import { NavigationModule } from './modules/navigation/navigation.module';
 import { BrandModule } from './modules/brand/brand.module';
+import { CoverageAreaModule } from './modules/coverage-area/coverage-area.module';
+import { LogisticsCategoryModule } from './modules/logistics-category/logistics-category.module';
+import { RouteModule } from './modules/route/route.module';
+import { QuoteRequestModule } from './modules/quote-request/quote-request.module';
 import { PermissionGuard } from './guards/permission.guard';
 
 @Module({
@@ -49,6 +53,10 @@ import { PermissionGuard } from './guards/permission.guard';
     PermissionModule,
     NavigationModule,
     BrandModule,
+    CoverageAreaModule,
+    LogisticsCategoryModule,
+    RouteModule,
+    QuoteRequestModule,
   ],
   controllers: [AppController],
   providers: [
