@@ -21,7 +21,7 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
           value={faq.id}
           className="rounded-lg border border-slate-200 bg-white px-6 shadow-xs"
         >
-          <AccordionTrigger className="text-left text-sm font-semibold text-slate-900 hover:no-underline hover:text-primary py-5">
+          <AccordionTrigger className="text-left text-sm font-semibold text-slate-900 hover:no-underline hover:text-secondarymain py-5">
             {faq.question}
           </AccordionTrigger>
           <AccordionContent className="text-sm text-slate-600 leading-relaxed pb-5">

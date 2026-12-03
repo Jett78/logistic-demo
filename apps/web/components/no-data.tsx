@@ -14,7 +14,7 @@ const NoData = ({ title }: Props) => {
       {/* Decorative Blur Background & Icon */}
       <div className="relative inline-flex items-center justify-center mb-6">
         <div className="absolute inset-0 bg-primary/10 rounded-full blur-xl scale-125 animate-pulse" />
-        <div className="relative w-20 h-20 bg-white rounded-2xl flex items-center justify-center border border-zinc-100 shadow-md group transition-all duration-300 hover:scale-105">
+        <div className="relative w-20 h-20 bg-white rounded-2xl flex items-center justify-center border border-zinc-100 shadow-xs group transition-all duration-300 hover:scale-105">
           <FolderOpen className="text-zinc-400 group-hover:text-primary w-10 h-10 transition-colors duration-300" />
         </div>
       </div>
