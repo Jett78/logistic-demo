@@ -24,6 +24,11 @@ import {
   ArrowRightLeft,
   Shield,
   Menu,
+  LayoutGrid,
+  Route,
+  MapPinned,
+  ClipboardList,
+  Truck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut } from "@/lib/auth-client";
@@ -72,6 +77,17 @@ const navigation: NavItem[] = [
       { name: "Services", href: "/dashboard/services", icon: Briefcase, permission: "service.read" },
       { name: "FAQs", href: "/dashboard/faqs", icon: HelpCircle, permission: "faq.read" },
       { name: "Brands", href: "/dashboard/brands", icon: Star, permission: "brand.read" },
+    ],
+  },
+  {
+    name: "Logistics",
+    icon: Truck,
+    permissions: ["route.read", "coverage.read", "logcategory.read", "quoterequest.read"],
+    children: [
+      { name: "Routes", href: "/dashboard/routes", icon: Route, permission: "route.read" },
+      { name: "Coverage Areas", href: "/dashboard/coverage-areas", icon: MapPinned, permission: "coverage.read" },
+      { name: "Categories", href: "/dashboard/categories", icon: LayoutGrid, permission: "logcategory.read" },
+      { name: "Quote Requests", href: "/dashboard/quote-requests", icon: ClipboardList, permission: "quoterequest.read" },
     ],
   },
   { name: "Navigation", href: "/dashboard/navigation", icon: Menu, permission: "navigation.read" },
