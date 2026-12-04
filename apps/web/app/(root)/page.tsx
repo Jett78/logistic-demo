@@ -37,10 +37,10 @@ export default async function Home() {
 
       <ServicesSection />
       <AboutPreview />
-      <WhyChoose />
+      {/* <WhyChoose /> */}
       <CoverageSection />
-      <ProcessSection />
-      <CategoriesSection />
+      {/* <ProcessSection /> */}
+      {/* <CategoriesSection /> */}
       <Testimonials />
       <Partners />
       <BlogSection posts={posts} />

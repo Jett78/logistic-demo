@@ -5,7 +5,7 @@ import { HOMEPAGE_STATS } from "@/lib/site";
 
 export default function StatsBand() {
   return (
-    <section className="relative overflow-hidden bg-black py-16">
+    <section className="relative overflow-hidden bg-linear-to-bl from-gray-800 via-gray-900 to-gray-700 py-16">
       <div
         className="absolute inset-0 opacity-[0.05]"
         style={{
