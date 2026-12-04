@@ -70,8 +70,8 @@ export default async function RouteDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
-      {/* Hero — photo + brand gradient, centred title and breadcrumb */}
-      <section className="relative flex min-h-[340px] items-center overflow-hidden bg-primarymain pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
+      {/* Hero — photo + plain black gradient, centred title and breadcrumb */}
+      <section className="relative flex min-h-[340px] items-center overflow-hidden bg-black pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
         <Image
           src={ROUTE_HERO_IMAGES[route.mode] || HERO_IMAGES.containers}
           alt=""
@@ -80,7 +80,7 @@ export default async function RouteDetailPage({ params }: PageProps) {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-primarymain via-primarymain/70 to-primarymain/25" />
+        <div className="absolute inset-0 bg-linear-to-r from-black via-black/70 to-black/25" />
         <div className="relative mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white ring-1 ring-inset ring-white/15">

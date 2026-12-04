@@ -77,8 +77,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <article className="min-h-screen bg-background">
-      {/* Hero — photo + brand gradient, centred title and breadcrumb */}
-      <div className="relative flex min-h-[340px] items-center overflow-hidden bg-primarymain pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
+      {/* Hero — photo + plain black gradient, centred title and breadcrumb */}
+      <div className="relative flex min-h-[340px] items-center overflow-hidden bg-black pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
         <Image
           src={imageUrl || HERO_IMAGES.containers}
           alt=""
@@ -87,7 +87,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-primarymain via-primarymain/70 to-primarymain/25" />
+        <div className="absolute inset-0 bg-linear-to-r from-black via-black/70 to-black/25" />
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative w-full text-center">
           <div className="flex items-center justify-center gap-3 text-sm text-white/75">
             <span className="inline-flex items-center gap-1.5">

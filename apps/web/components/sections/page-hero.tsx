@@ -50,12 +50,12 @@ interface PageHeroProps {
 }
 
 /**
- * Inner-page hero: full-width photo with a brand gradient overlay
- * (strong primary colour on the left, fading so the photo shows through
+ * Inner-page hero: full-width photo with a plain black gradient overlay
+ * (strong black on the left, fading so the photo shows through
  * on the right), centred all-white title and a centred breadcrumb under it.
  * No eyebrow and no description paragraph — title and breadcrumb only.
- * Overlay colours use the primarymain theme variable, so Company Profile
- * colour changes in the dashboard flow through.
+ * Overlay is plain black on purpose (not the theme colour variable),
+ * so Company Profile colour changes in the dashboard do not tint it.
  */
 export function PageHero({
   title,
@@ -64,7 +64,7 @@ export function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="relative flex min-h-[340px] items-center overflow-hidden bg-primarymain pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
+    <section className="relative flex min-h-[340px] items-center overflow-hidden bg-black pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
       <Image
         src={image}
         alt=""
@@ -73,7 +73,7 @@ export function PageHero({
         sizes="100vw"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-linear-to-r from-primarymain via-primarymain/70 to-primarymain/25" />
+      <div className="absolute inset-0 bg-linear-to-r from-black via-black/70 to-black/25" />
       <div className="relative mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
         <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
           {title}

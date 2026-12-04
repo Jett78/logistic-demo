@@ -29,13 +29,13 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
         >
           <AccordionPrimitive.Header className="flex">
             <AccordionPrimitive.Trigger className="group flex flex-1 items-center gap-4 px-6 py-5 text-left">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-xs font-bold text-white">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primarymain text-xs font-bold text-white">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="flex-1 text-base font-semibold text-gray-900">
                 {faq.question}
               </span>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-white transition-transform duration-300">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primarymain text-white transition-transform duration-300">
                 <Plus className="h-4 w-4 group-data-[state=open]:hidden" />
                 <Minus className="hidden h-4 w-4 group-data-[state=open]:block" />
               </span>

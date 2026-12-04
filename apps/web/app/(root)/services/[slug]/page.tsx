@@ -57,8 +57,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
-      {/* Hero — photo + brand gradient, centred title and breadcrumb */}
-      <section className="relative flex min-h-[340px] items-center overflow-hidden bg-primarymain pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
+      {/* Hero — photo + plain black gradient, centred title and breadcrumb */}
+      <section className="relative flex min-h-[340px] items-center overflow-hidden bg-black pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
         <Image
           src={service.imageKey || HERO_IMAGES.containers}
           alt=""
@@ -67,7 +67,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-primarymain via-primarymain/70 to-primarymain/25" />
+        <div className="absolute inset-0 bg-linear-to-r from-black via-black/70 to-black/25" />
         <div className="relative mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
           <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             {service.name}

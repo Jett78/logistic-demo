@@ -42,7 +42,7 @@ export async function FaqSection() {
                 href={`tel:${phone}`}
                 className="mt-5 flex items-center gap-3 text-white/85 transition-colors hover:text-white"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primarymain">
                   <PhoneCall className="h-5 w-5 text-white" />
                 </span>
                 <span>
