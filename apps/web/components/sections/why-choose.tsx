@@ -25,7 +25,7 @@ const REASONS = [
 
 export default function WhyChoose() {
   return (
-    <section className="relative overflow-hidden bg-primarymain py-24 sm:py-28">
+    <section className="relative overflow-hidden bg-black py-24 sm:py-28">
       <div
         className="absolute inset-0 opacity-[0.05]"
         style={{
@@ -48,7 +48,7 @@ export default function WhyChoose() {
               key={reason.number}
               className="rounded-2xl bg-white/5 p-7 shadow-xs ring-1 ring-white/10 transition-colors duration-300 hover:bg-white/10"
             >
-              <p className="text-4xl font-extrabold text-secondarymain">
+              <p className="text-4xl font-extrabold text-white">
                 {reason.number}
               </p>
               <h3 className="mt-4 text-lg font-bold text-white">
