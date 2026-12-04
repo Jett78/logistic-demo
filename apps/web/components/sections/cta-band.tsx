@@ -14,7 +14,7 @@ export default function CtaBand() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-primarymain/80" />
+          <div className="absolute inset-0 bg-black/80" />
           <div className="relative px-8 py-16 text-center sm:px-16">
             <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
               Ready to ship? We&apos;ve got you covered.

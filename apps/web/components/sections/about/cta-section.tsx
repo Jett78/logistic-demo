@@ -14,7 +14,7 @@ export default function CTASection() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="relative overflow-hidden rounded-3xl bg-primarymain px-8 py-16 text-center shadow-xs sm:px-16"
+          className="relative overflow-hidden rounded-3xl bg-black px-8 py-16 text-center shadow-xs sm:px-16"
         >
           <div
             className="absolute inset-0 opacity-[0.05]"
@@ -27,7 +27,7 @@ export default function CTASection() {
 
           <div className="relative">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-white/85 uppercase ring-1 ring-white/15 ring-inset">
-              <ShieldCheck className="h-3.5 w-3.5 text-secondarymain" />
+              <ShieldCheck className="h-3.5 w-3.5 text-white" />
               Registered Logistics Operator · {REGISTRATION_TEXT}
             </p>
 

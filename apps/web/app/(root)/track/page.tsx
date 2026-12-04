@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   Check,
-  PackageSearch,
   PackageX,
   XCircle,
 } from "lucide-react";
@@ -84,14 +83,7 @@ export default async function TrackPage({ searchParams }: TrackPageProps) {
       <PageHero
         image={HERO_IMAGES.containers}
         breadcrumb="Track Shipment"
-        eyebrow="Shipment Tracking"
-        icon={PackageSearch}
-        title={
-          <>
-            Track your <span className="text-secondarymain">shipment</span>
-          </>
-        }
-        description="Tracking codes are issued when a shipment is confirmed. Enter yours below to see exactly where things stand."
+        title="Track your shipment"
       />
 
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">

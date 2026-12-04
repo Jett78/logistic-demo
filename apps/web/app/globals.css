@@ -12,6 +12,18 @@
   --color-primarymain: #0b2447;
   --color-secondarymain: #f97316;
   --color-textforeground: #0f172a;
+
+  /* Partners marquee (public homepage) — CSS-only infinite scroll. */
+  --animate-marquee: marquee 42s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {

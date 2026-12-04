@@ -46,7 +46,7 @@ export default async function CoverageSection() {
 
         {/* Dotted-map style coverage panel */}
         {areas.length > 0 && (
-          <div className="relative mt-14 overflow-hidden rounded-3xl bg-primarymain shadow-xs">
+          <div className="relative mt-14 overflow-hidden rounded-3xl bg-black shadow-xs">
             <div
               className="absolute inset-0 opacity-[0.14]"
               style={{
@@ -58,7 +58,7 @@ export default async function CoverageSection() {
             {PINS.map((pin, i) => (
               <MapPin
                 key={i}
-                className="absolute h-6 w-6 text-secondarymain"
+                className="absolute h-6 w-6 text-white"
                 style={{ left: pin.left, top: pin.top }}
                 fill="currentColor"
               />
@@ -70,13 +70,13 @@ export default async function CoverageSection() {
                   className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-4 py-3 ring-1 ring-white/10"
                 >
                   <span className="flex items-center gap-2.5 text-sm font-semibold text-white">
-                    <MapPin className="h-4 w-4 shrink-0 text-secondarymain" />
+                    <MapPin className="h-4 w-4 shrink-0 text-white" />
                     {area.name}
                   </span>
                   <span className="flex items-center gap-2 text-xs font-medium text-white/55">
                     {area.transitTime || area.region || ""}
                     {area.codAvailable && (
-                      <span className="inline-flex items-center gap-1 text-secondarymain">
+                      <span className="inline-flex items-center gap-1 text-white">
                         <BadgeCheck className="h-3.5 w-3.5" />
                         COD
                       </span>
