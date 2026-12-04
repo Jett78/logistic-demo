@@ -25,18 +25,10 @@ const REASONS = [
 
 export default function WhyChoose() {
   return (
-    <section className="relative overflow-hidden bg-black py-24 sm:py-28">
-      <div
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, white 1.5px, transparent 0)",
-          backgroundSize: "32px 32px",
-        }}
-      />
+    <section className="relative overflow-hidden bg-[#F5F7FA] py-24 sm:py-28">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          dark
+          align="left"
           eyebrow="Why Choose Us"
           title="Why businesses ship with us"
           description="Four reasons importers, exporters and online sellers across Nepal trust us with their cargo."
@@ -46,15 +38,15 @@ export default function WhyChoose() {
           {REASONS.map((reason) => (
             <div
               key={reason.number}
-              className="rounded-2xl bg-white/5 p-7 shadow-xs ring-1 ring-white/10 transition-colors duration-300 hover:bg-white/10"
+              className="rounded-2xl bg-white p-7 shadow-xs ring-1 ring-gray-200"
             >
-              <p className="text-4xl font-extrabold text-white">
+              <p className="text-4xl font-extrabold text-primarymain">
                 {reason.number}
               </p>
-              <h3 className="mt-4 text-lg font-bold text-white">
+              <h3 className="mt-4 text-lg font-bold text-gray-900">
                 {reason.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-white/65">
+              <p className="mt-2 text-sm leading-relaxed text-gray-500">
                 {reason.text}
               </p>
             </div>

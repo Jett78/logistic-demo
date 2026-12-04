@@ -97,28 +97,28 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
         )}
       >
         {/* Top strip */}
-        <div className="hidden bg-black text-white sm:block">
+        <div className="hidden bg-[#F5F7FA] sm:block">
           <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-xs sm:px-6 lg:px-8">
-            <span className="inline-flex items-center gap-1.5 font-medium text-white/85">
-              <ShieldCheck className="h-3.5 w-3.5 text-white" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-gray-600">
+              <ShieldCheck className="h-3.5 w-3.5 text-primarymain" />
               {REGISTRATION_TEXT}
             </span>
             <div className="flex items-center gap-5">
               {company?.phoneNumber && (
                 <a
                   href={`tel:${company.phoneNumber}`}
-                  className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-gray-900"
                 >
-                  <Phone className="h-3.5 w-3.5 text-white" />
+                  <Phone className="h-3.5 w-3.5 text-primarymain" />
                   {company.phoneNumber}
                 </a>
               )}
               {company?.email && (
                 <a
                   href={`mailto:${company.email}`}
-                  className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1.5 text-gray-600 transition-colors hover:text-gray-900"
                 >
-                  <Mail className="h-3.5 w-3.5 text-white" />
+                  <Mail className="h-3.5 w-3.5 text-primarymain" />
                   {company.email}
                 </a>
               )}

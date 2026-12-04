@@ -174,46 +174,46 @@ export default async function RouteDetailPage({ params }: PageProps) {
           </div>
 
           {/* Rate card */}
-          <aside className="h-fit rounded-3xl bg-black p-8 text-white shadow-xs lg:sticky lg:top-36">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white">
+          <aside className="h-fit rounded-3xl bg-white p-8 shadow-xs ring-1 ring-gray-200 lg:sticky lg:top-36">
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primarymain">
               <Wallet className="h-4 w-4" />
               Rate Card
             </p>
             {price ? (
-              <p className="mt-5">
+              <p className="mt-5 text-gray-900">
                 <span className="text-4xl font-extrabold">{price}</span>
-                <span className="text-sm font-semibold text-white/60"> / kg</span>
+                <span className="text-sm font-semibold text-gray-400"> / kg</span>
               </p>
             ) : (
-              <p className="mt-5 text-2xl font-extrabold">Price on request</p>
+              <p className="mt-5 text-2xl font-extrabold text-gray-900">Price on request</p>
             )}
-            <ul className="mt-6 space-y-3 border-t border-white/10 pt-6 text-sm text-white/75">
+            <ul className="mt-6 space-y-3 border-t border-gray-100 pt-6 text-sm text-gray-600">
               {minCharge && (
                 <li className="flex justify-between gap-4">
                   <span>Minimum charge</span>
-                  <span className="font-bold text-white">{minCharge}</span>
+                  <span className="font-bold text-gray-900">{minCharge}</span>
                 </li>
               )}
               {route.transitTime && (
                 <li className="flex justify-between gap-4">
                   <span>Transit time</span>
-                  <span className="font-bold text-white">{route.transitTime}</span>
+                  <span className="font-bold text-gray-900">{route.transitTime}</span>
                 </li>
               )}
               <li className="flex justify-between gap-4">
                 <span>Mode</span>
-                <span className="font-bold text-white">
+                <span className="font-bold text-gray-900">
                   {MODE_LABELS[route.mode] || route.mode}
                 </span>
               </li>
               <li className="flex justify-between gap-4">
                 <span>COD</span>
-                <span className="font-bold text-white">
+                <span className="font-bold text-gray-900">
                   {route.codAvailable ? "Available" : "Not available"}
                 </span>
               </li>
             </ul>
-            <p className="mt-5 text-xs leading-relaxed text-white/50">
+            <p className="mt-5 text-xs leading-relaxed text-gray-400">
               Final price is confirmed against actual / volumetric weight,
               dimensions and any customs duties for international lanes.
             </p>

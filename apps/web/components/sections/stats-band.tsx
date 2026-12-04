@@ -5,17 +5,9 @@ import { HOMEPAGE_STATS } from "@/lib/site";
 
 export default function StatsBand() {
   return (
-    <section className="relative overflow-hidden bg-linear-to-bl from-gray-800 via-gray-900 to-gray-700 py-16">
-      <div
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, white 1.5px, transparent 0)",
-          backgroundSize: "32px 32px",
-        }}
-      />
+    <section className="relative overflow-hidden bg-[#F5F7FA] py-16">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-white">
+        <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-primarymain">
           Let the Numbers Talk
         </p>
         <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
@@ -28,10 +20,10 @@ export default function StatsBand() {
               viewport={{ once: true }}
               className="text-center"
             >
-              <div className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+              <div className="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
                 {stat.value}
               </div>
-              <div className="mt-2 text-sm font-medium text-white/60">
+              <div className="mt-2 text-sm font-medium text-gray-500">
                 {stat.label}
               </div>
             </motion.div>

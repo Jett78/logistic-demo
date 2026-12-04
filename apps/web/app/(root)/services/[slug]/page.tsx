@@ -175,9 +175,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {/* Sidebar */}
           <div className="lg:col-span-1">
             <div className="sticky top-36 space-y-6">
-              <div className="rounded-3xl bg-black p-7 text-white shadow-xs">
-                <h3 className="text-lg font-bold">Ship with this service</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">
+              <div className="rounded-3xl bg-white p-7 shadow-xs ring-1 ring-gray-200">
+                <h3 className="text-lg font-bold text-gray-900">Ship with this service</h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-500">
                   Tell us the lane and cargo — we&apos;ll price this service
                   against your exact shipment.
                 </p>
@@ -190,7 +190,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 </Link>
                 <Link
                   href="/track"
-                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10"
+                  className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-300 px-6 py-3.5 text-sm font-semibold text-gray-800 transition-all duration-300 hover:bg-gray-50"
                 >
                   Track a Shipment
                 </Link>

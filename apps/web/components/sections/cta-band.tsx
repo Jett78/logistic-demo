@@ -14,12 +14,12 @@ export default function CtaBand() {
             fill
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-black/80" />
+          <div className="absolute inset-0 bg-white/85" />
           <div className="relative px-8 py-16 text-center sm:px-16">
-            <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
               Ready to ship? We&apos;ve got you covered.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/75">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-gray-600">
               Get a clear quote in hours, a pickup at your door, and a tracking
               code for the whole journey — domestic or international.
             </p>
@@ -33,7 +33,7 @@ export default function CtaBand() {
               </Link>
               <Link
                 href="/track"
-                className="inline-flex items-center gap-2 rounded-full border border-white/50 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-gray-800 transition-all duration-300 hover:bg-white"
               >
                 <PackageSearch className="h-4 w-4" />
                 Track a Shipment

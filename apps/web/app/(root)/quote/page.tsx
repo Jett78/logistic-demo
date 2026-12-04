@@ -132,9 +132,9 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
                 </p>
               </div>
             ))}
-            <div className="rounded-3xl bg-black p-6 text-white shadow-xs">
-              <h3 className="font-bold">What happens next?</h3>
-              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-white/70">
+            <div className="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-gray-200">
+              <h3 className="font-bold text-gray-900">What happens next?</h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-600">
                 <li>We review your shipment details.</li>
                 <li>We contact you with an itemised quote.</li>
                 <li>

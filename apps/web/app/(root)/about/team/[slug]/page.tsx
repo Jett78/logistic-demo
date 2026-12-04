@@ -46,7 +46,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
         <div className="overflow-hidden rounded-3xl bg-white shadow-xs ring-1 ring-gray-950/5">
           <div className="grid gap-0 lg:grid-cols-2">
             {/* Profile Picture */}
-            <div className="relative order-1 flex items-center justify-center bg-black p-12 lg:order-2 lg:p-16">
+            <div className="relative order-1 flex items-center justify-center bg-[#F5F7FA] p-12 lg:order-2 lg:p-16">
               <div className="relative">
                 {member.avatar ? (
                   <Image
@@ -54,10 +54,10 @@ export default async function TeamMemberPage({ params }: PageProps) {
                     alt={member.name}
                     width={288}
                     height={288}
-                    className="size-64 rounded-2xl object-cover ring-4 ring-white/20 shadow-xs sm:size-72"
+                    className="size-64 rounded-2xl object-cover ring-4 ring-gray-200 shadow-xs sm:size-72"
                   />
                 ) : (
-                  <div className="flex size-64 items-center justify-center rounded-2xl bg-white/10 text-7xl font-bold text-white ring-4 ring-white/20 shadow-xs sm:size-72">
+                  <div className="flex size-64 items-center justify-center rounded-2xl bg-white text-7xl font-bold text-gray-900 ring-4 ring-gray-200 shadow-xs sm:size-72">
                     {member.name.charAt(0).toUpperCase()}
                   </div>
                 )}

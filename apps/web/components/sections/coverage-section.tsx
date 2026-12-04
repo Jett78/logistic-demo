@@ -35,6 +35,7 @@ export default async function CoverageSection() {
     <section className="py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
+          align="left"
           eyebrow="Coverage & Routes"
           title={
             <>
@@ -46,19 +47,11 @@ export default async function CoverageSection() {
 
         {/* Dotted-map style coverage panel */}
         {areas.length > 0 && (
-          <div className="relative mt-14 overflow-hidden rounded-3xl bg-black shadow-xs">
-            <div
-              className="absolute inset-0 opacity-[0.14]"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 1.5px 1.5px, white 1.5px, transparent 0)",
-                backgroundSize: "22px 22px",
-              }}
-            />
+          <div className="relative mt-14 overflow-hidden rounded-3xl bg-[#F5F7FA] shadow-xs ring-1 ring-gray-200">
             {PINS.map((pin, i) => (
               <MapPin
                 key={i}
-                className="absolute h-6 w-6 text-white"
+                className="absolute h-6 w-6 text-primarymain"
                 style={{ left: pin.left, top: pin.top }}
                 fill="currentColor"
               />
@@ -67,16 +60,16 @@ export default async function CoverageSection() {
               {areas.slice(0, 9).map((area) => (
                 <div
                   key={area.id}
-                  className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-4 py-3 ring-1 ring-white/10"
+                  className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 shadow-xs ring-1 ring-gray-200"
                 >
-                  <span className="flex items-center gap-2.5 text-sm font-semibold text-white">
-                    <MapPin className="h-4 w-4 shrink-0 text-white" />
+                  <span className="flex items-center gap-2.5 text-sm font-semibold text-gray-900">
+                    <MapPin className="h-4 w-4 shrink-0 text-primarymain" />
                     {area.name}
                   </span>
-                  <span className="flex items-center gap-2 text-xs font-medium text-white/55">
+                  <span className="flex items-center gap-2 text-xs font-medium text-gray-500">
                     {area.transitTime || area.region || ""}
                     {area.codAvailable && (
-                      <span className="inline-flex items-center gap-1 text-white">
+                      <span className="inline-flex items-center gap-1 font-semibold text-primarymain">
                         <BadgeCheck className="h-3.5 w-3.5" />
                         COD
                       </span>

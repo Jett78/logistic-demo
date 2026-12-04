@@ -10,18 +10,10 @@ export async function Testimonials() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-black py-24 sm:py-28">
-      <div
-        className="absolute inset-0 opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, white 1.5px, transparent 0)",
-          backgroundSize: "32px 32px",
-        }}
-      />
+    <section className="relative overflow-hidden bg-[#F5F7FA] py-24 sm:py-28">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          dark
+          align="left"
           eyebrow="Testimonials"
           title="What they say about us"
           description="Importers, exporters and online sellers who ship with us every week."

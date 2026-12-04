@@ -49,9 +49,9 @@ const ContactInfo = ({ companyInfo }: ContactInfoProps) => {
   ];
 
   return (
-    <div className="text-white">
+    <div className="text-gray-900">
       <h4 className="font-bold text-xl mb-2">Contact Information</h4>
-      <p className="text-white/90 text-sm mb-8">
+      <p className="text-gray-500 text-sm mb-8">
         Get in touch with us through any of these channels
       </p>
 
@@ -59,15 +59,15 @@ const ContactInfo = ({ companyInfo }: ContactInfoProps) => {
         {item.map((info, index) => {
           const content = (
             <div className="flex gap-4 items-start group hover:translate-x-1 transition-transform duration-200">
-              <span className="flex justify-center items-center h-14 w-14 bg-white/20 backdrop-blur-sm rounded-xl text-white group-hover:bg-white/30 transition-colors duration-200 flex-shrink-0">
+              <span className="flex justify-center items-center h-14 w-14 bg-primarymain rounded-xl text-white transition-colors duration-200 flex-shrink-0">
                 {info.icon}
               </span>
 
               <div className="flex-1">
-                <h5 className="font-semibold text-base text-white mb-1">
+                <h5 className="font-semibold text-base text-gray-900 mb-1">
                   {info.title}
                 </h5>
-                <p className="text-white/90 text-sm whitespace-pre-wrap leading-relaxed">
+                <p className="text-gray-600 text-sm whitespace-pre-wrap leading-relaxed">
                   {info.desc}
                 </p>
               </div>
