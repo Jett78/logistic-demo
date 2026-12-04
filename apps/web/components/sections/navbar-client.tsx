@@ -97,10 +97,10 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
         )}
       >
         {/* Top strip */}
-        <div className="hidden bg-primarymain text-white sm:block">
+        <div className="hidden bg-black text-white sm:block">
           <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-xs sm:px-6 lg:px-8">
             <span className="inline-flex items-center gap-1.5 font-medium text-white/85">
-              <ShieldCheck className="h-3.5 w-3.5 text-secondarymain" />
+              <ShieldCheck className="h-3.5 w-3.5 text-white" />
               {REGISTRATION_TEXT}
             </span>
             <div className="flex items-center gap-5">
@@ -109,7 +109,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                   href={`tel:${company.phoneNumber}`}
                   className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-white"
                 >
-                  <Phone className="h-3.5 w-3.5 text-secondarymain" />
+                  <Phone className="h-3.5 w-3.5 text-white" />
                   {company.phoneNumber}
                 </a>
               )}
@@ -118,7 +118,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                   href={`mailto:${company.email}`}
                   className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-white"
                 >
-                  <Mail className="h-3.5 w-3.5 text-secondarymain" />
+                  <Mail className="h-3.5 w-3.5 text-white" />
                   {company.email}
                 </a>
               )}

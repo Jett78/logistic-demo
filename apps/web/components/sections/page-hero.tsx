@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
 import { HERO_IMAGES } from "@/lib/site";
 
 export interface BreadcrumbItem {
@@ -42,29 +41,24 @@ export function HeroBreadcrumb({ items }: { items: BreadcrumbItem[] }) {
 }
 
 interface PageHeroProps {
-  eyebrow: string;
-  icon?: LucideIcon;
   title: React.ReactNode;
-  description?: string;
   /** Photo shown behind the gradient overlay. Defaults to the containers photo. */
   image?: string;
-  /** Current-page label for the "Home / …" breadcrumb. Defaults to the eyebrow. */
-  breadcrumb?: string;
+  /** Current-page label for the "Home / …" breadcrumb. */
+  breadcrumb: string;
   children?: React.ReactNode;
 }
 
 /**
  * Inner-page hero: full-width photo with a brand gradient overlay
  * (strong primary colour on the left, fading so the photo shows through
- * on the right), centred white title and a centred breadcrumb under it.
- * Overlay colours use the primarymain/secondarymain theme variables, so
- * Company Profile colour changes in the dashboard flow through.
+ * on the right), centred all-white title and a centred breadcrumb under it.
+ * No eyebrow and no description paragraph — title and breadcrumb only.
+ * Overlay colours use the primarymain theme variable, so Company Profile
+ * colour changes in the dashboard flow through.
  */
 export function PageHero({
-  eyebrow,
-  icon: Icon,
   title,
-  description,
   image = HERO_IMAGES.containers,
   breadcrumb,
   children,
@@ -81,21 +75,12 @@ export function PageHero({
       />
       <div className="absolute inset-0 bg-linear-to-r from-primarymain via-primarymain/70 to-primarymain/25" />
       <div className="relative mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
-          {Icon && <Icon className="h-4 w-4" />}
-          {eyebrow}
-        </span>
-        <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
           {title}
         </h1>
         <HeroBreadcrumb
-          items={[{ label: "Home", href: "/" }, { label: breadcrumb ?? eyebrow }]}
+          items={[{ label: "Home", href: "/" }, { label: breadcrumb }]}
         />
-        {description && (
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/80">
-            {description}
-          </p>
-        )}
         {children}
       </div>
     </section>
@@ -123,7 +108,11 @@ export function SectionHeading({
         align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"
       }
     >
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
+      <p
+        className={`text-xs font-bold uppercase tracking-[0.2em] ${
+          dark ? "text-white" : "text-secondarymain"
+        }`}
+      >
         {eyebrow}
       </p>
       <h2

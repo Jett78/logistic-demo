@@ -5,7 +5,7 @@ import { HOMEPAGE_STATS } from "@/lib/site";
 
 export default function StatsBand() {
   return (
-    <section className="relative overflow-hidden bg-primarymain py-16">
+    <section className="relative overflow-hidden bg-black py-16">
       <div
         className="absolute inset-0 opacity-[0.05]"
         style={{
@@ -15,7 +15,7 @@ export default function StatsBand() {
         }}
       />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
+        <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-white">
           Let the Numbers Talk
         </p>
         <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">

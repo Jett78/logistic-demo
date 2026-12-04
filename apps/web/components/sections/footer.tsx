@@ -59,13 +59,13 @@ export async function Footer() {
   const activeServices = services.filter((s) => s.isActive).slice(0, 6);
 
   return (
-    <footer className="relative overflow-hidden bg-primarymain">
-      <div className="absolute inset-0 bg-linear-to-br from-white/5 via-transparent to-black/20 pointer-events-none" />
+    <footer className="relative overflow-hidden border-t border-gray-200 bg-white">
+      <div className="absolute inset-0 bg-linear-to-br from-black/[0.02] via-transparent to-black/[0.03] pointer-events-none" />
       <div
         className="absolute inset-0 opacity-[0.04]"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, white 1.5px, transparent 0)",
+            "radial-gradient(circle at 1px 1px, black 1.5px, transparent 0)",
           backgroundSize: "32px 32px",
         }}
       />
@@ -81,11 +81,11 @@ export async function Footer() {
                   alt={company.companyName || "Logo"}
                   width={140}
                   height={40}
-                  className="object-contain brightness-0 invert"
+                  className="object-contain"
                 />
               ) : (
-                <span className="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-white">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondarymain text-white">
+                <span className="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-gray-900">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-black text-white">
                     <Truck className="h-5 w-5" />
                   </span>
                   {company?.companyName || "Logistics"}
@@ -93,11 +93,11 @@ export async function Footer() {
               )}
             </Link>
 
-            <p className="max-w-md text-sm leading-relaxed text-white/65">
+            <p className="max-w-md text-sm leading-relaxed text-gray-500">
               {company?.companyDescription ||
                 "Domestic and international logistics from Nepal — courier, cargo and freight with clear rates, careful handling and tracking on every shipment."}
             </p>
-            <p className="text-xs font-medium text-white/45">
+            <p className="text-xs font-medium text-gray-400">
               {REGISTRATION_TEXT}
             </p>
 
@@ -109,7 +109,7 @@ export async function Footer() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-all hover:bg-secondarymain"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-700 transition-all hover:bg-black hover:text-white"
                     aria-label={social.label}
                   >
                     <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
@@ -123,7 +123,7 @@ export async function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-secondarymain">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900">
               Quick Links
             </h3>
             <ul className="mt-5 space-y-3">
@@ -131,7 +131,7 @@ export async function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white"
+                    className="text-sm text-gray-600 transition-all hover:pl-1 hover:text-gray-900"
                   >
                     {link.label}
                   </Link>
@@ -142,7 +142,7 @@ export async function Footer() {
 
           {/* Services */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-secondarymain">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900">
               Our Services
             </h3>
             <ul className="mt-5 space-y-3">
@@ -151,7 +151,7 @@ export async function Footer() {
                   <li key={service.id}>
                     <Link
                       href={`/services/${service.slug}`}
-                      className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white"
+                      className="text-sm text-gray-600 transition-all hover:pl-1 hover:text-gray-900"
                     >
                       {service.name}
                     </Link>
@@ -160,17 +160,17 @@ export async function Footer() {
               ) : (
                 <>
                   <li>
-                    <Link href="/services" className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white">
+                    <Link href="/services" className="text-sm text-gray-600 transition-all hover:pl-1 hover:text-gray-900">
                       Domestic Courier &amp; COD
                     </Link>
                   </li>
                   <li>
-                    <Link href="/services" className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white">
+                    <Link href="/services" className="text-sm text-gray-600 transition-all hover:pl-1 hover:text-gray-900">
                       Air &amp; Sea Freight
                     </Link>
                   </li>
                   <li>
-                    <Link href="/services" className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white">
+                    <Link href="/services" className="text-sm text-gray-600 transition-all hover:pl-1 hover:text-gray-900">
                       Warehousing &amp; 3PL
                     </Link>
                   </li>
@@ -181,28 +181,28 @@ export async function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-secondarymain">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-gray-900">
               Get in Touch
             </h3>
-            <ul className="mt-5 space-y-4 text-sm text-white/70">
+            <ul className="mt-5 space-y-4 text-sm text-gray-600">
               {company?.address && (
                 <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-secondarymain" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gray-900" />
                   <span>{company.address}</span>
                 </li>
               )}
               {company?.phoneNumber && (
                 <li>
-                  <a href={`tel:${company.phoneNumber}`} className="flex items-center gap-3 transition-colors hover:text-white">
-                    <Phone className="h-4 w-4 shrink-0 text-secondarymain" />
+                  <a href={`tel:${company.phoneNumber}`} className="flex items-center gap-3 transition-colors hover:text-gray-900">
+                    <Phone className="h-4 w-4 shrink-0 text-gray-900" />
                     {company.phoneNumber}
                   </a>
                 </li>
               )}
               {company?.email && (
                 <li>
-                  <a href={`mailto:${company.email}`} className="flex items-center gap-3 transition-colors hover:text-white">
-                    <Mail className="h-4 w-4 shrink-0 text-secondarymain" />
+                  <a href={`mailto:${company.email}`} className="flex items-center gap-3 transition-colors hover:text-gray-900">
+                    <Mail className="h-4 w-4 shrink-0 text-gray-900" />
                     {company.email}
                   </a>
                 </li>
@@ -213,9 +213,9 @@ export async function Footer() {
                     href={`https://wa.me/${company.whatsappNumber.replace(/[^0-9]/g, "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 transition-colors hover:text-white"
+                    className="flex items-center gap-3 transition-colors hover:text-gray-900"
                   >
-                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-secondarymain" />
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-gray-900" />
                     WhatsApp / Viber: {company.whatsappNumber}
                   </a>
                 </li>
@@ -231,19 +231,19 @@ export async function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 border-t border-white/15 pt-8">
+        <div className="mt-14 border-t border-gray-200 pt-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <p className="text-sm text-white/55">
+            <p className="text-sm text-gray-500">
               &copy; {new Date().getFullYear()}{" "}
               {company?.companyName || "Logistics"}. All rights reserved.
             </p>
-            <p className="text-sm text-white/55">
+            <p className="text-sm text-gray-500">
               Designed &amp; Developed by{" "}
               <a
                 href="https://nepaltechinnov.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-white hover:underline underline-offset-4"
+                className="font-semibold text-gray-900 hover:underline underline-offset-4"
               >
                 Nepal Tech
               </a>

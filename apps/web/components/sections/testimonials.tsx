@@ -10,7 +10,7 @@ export async function Testimonials() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-primarymain py-24 sm:py-28">
+    <section className="relative overflow-hidden bg-black py-24 sm:py-28">
       <div
         className="absolute inset-0 opacity-[0.05]"
         style={{

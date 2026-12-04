@@ -29,7 +29,7 @@ const MODES = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-linear-to-br from-primarymain/5 via-white to-secondarymain/5">
+    <section className="relative overflow-hidden bg-white">
       <div
         className="absolute inset-0 opacity-[0.35]"
         style={{
@@ -42,8 +42,8 @@ export function Hero() {
             "linear-gradient(to bottom, black 0%, transparent 55%)",
         }}
       />
-      <div className="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-primarymain/10 blur-3xl" />
-      <div className="absolute -right-20 top-20 h-64 w-64 rounded-full bg-secondarymain/10 blur-3xl" />
+      <div className="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-black/5 blur-3xl" />
+      <div className="absolute -right-20 top-20 h-64 w-64 rounded-full bg-black/5 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-36 pb-24 sm:px-6 sm:pt-44 lg:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-2">
@@ -63,7 +63,7 @@ export function Hero() {
               className="mt-7 text-4xl font-extrabold leading-[1.08] tracking-tight text-gray-900 sm:text-5xl xl:text-6xl"
             >
               Connect your business to a{" "}
-              <span className="bg-linear-to-r from-primarymain to-secondarymain bg-clip-text text-transparent">
+              <span className="text-primarymain">
                 world of possibilities
               </span>
             </motion.h1>

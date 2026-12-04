@@ -15,7 +15,7 @@ export default async function QuoteBand() {
   const phone = company?.phoneNumber || FALLBACK_PHONE;
 
   return (
-    <section className="relative overflow-hidden bg-primarymain py-24 sm:py-28">
+    <section className="relative overflow-hidden bg-black py-24 sm:py-28">
       <div
         className="absolute inset-0 opacity-[0.05]"
         style={{
@@ -27,7 +27,7 @@ export default async function QuoteBand() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white">
               Request a Callback
             </p>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -44,7 +44,7 @@ export default async function QuoteBand() {
                 className="flex items-center gap-3 text-white/85 transition-colors hover:text-white"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10">
-                  <PhoneCall className="h-5 w-5 text-secondarymain" />
+                  <PhoneCall className="h-5 w-5 text-white" />
                 </span>
                 <span>
                   <span className="block text-xs font-medium text-white/55">
@@ -56,7 +56,7 @@ export default async function QuoteBand() {
               {company?.address && (
                 <p className="flex items-center gap-3 text-white/85">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10">
-                    <MapPin className="h-5 w-5 text-secondarymain" />
+                    <MapPin className="h-5 w-5 text-white" />
                   </span>
                   <span>
                     <span className="block text-xs font-medium text-white/55">
