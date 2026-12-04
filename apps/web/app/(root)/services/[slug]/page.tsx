@@ -69,10 +69,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         />
         <div className="absolute inset-0 bg-linear-to-r from-primarymain via-primarymain/70 to-primarymain/25" />
         <div className="relative mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
-            Our Service
-          </p>
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
             {service.name}
           </h1>
           <HeroBreadcrumb
@@ -82,11 +79,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               { label: service.name },
             ]}
           />
-          {service.shortDescription && (
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/80">
-              {stripHtml(service.shortDescription)}
-            </p>
-          )}
           {price ? (
             <div className="mt-8 inline-flex items-baseline gap-3 rounded-2xl bg-white/10 px-6 py-4 ring-1 ring-inset ring-white/15">
               <span className="text-sm font-medium text-white/60">
@@ -183,7 +175,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {/* Sidebar */}
           <div className="lg:col-span-1">
             <div className="sticky top-36 space-y-6">
-              <div className="rounded-3xl bg-primarymain p-7 text-white shadow-xs">
+              <div className="rounded-3xl bg-black p-7 text-white shadow-xs">
                 <h3 className="text-lg font-bold">Ship with this service</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/65">
                   Tell us the lane and cargo — we&apos;ll price this service

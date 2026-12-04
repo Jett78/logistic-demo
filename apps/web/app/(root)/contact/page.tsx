@@ -1,6 +1,5 @@
 import { getPageSeoForMetadata } from "@/actions/page-seo-action";
 import type { Metadata } from "next";
-import { MessagesSquare } from "lucide-react";
 import ContactInfo from "./contact-info";
 import ContactForm from "./contact-form";
 import { PageHero } from "@/components/sections/page-hero";
@@ -45,14 +44,7 @@ const ContactPage = async () => {
       <PageHero
         image={HERO_IMAGES.warehouse}
         breadcrumb="Contact"
-        eyebrow="Contact Us"
-        icon={MessagesSquare}
-        title={
-          <>
-            Talk to our <span className="text-secondarymain">logistics team</span>
-          </>
-        }
-        description="Questions about a lane, a rate, customs paperwork or a shipment already moving — message us and a real person from the team will reply."
+        title="Talk to our logistics team"
       />
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
@@ -78,7 +70,7 @@ const ContactPage = async () => {
 
           {/* Contact Info Sidebar */}
           <div className="lg:col-span-2">
-            <div className="rounded-3xl bg-primarymain p-7 shadow-xs">
+            <div className="rounded-3xl bg-black p-7 shadow-xs">
               <ContactInfo companyInfo={companyInfo} />
             </div>
           </div>

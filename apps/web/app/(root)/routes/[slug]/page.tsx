@@ -101,7 +101,7 @@ export default async function RouteDetailPage({ params }: PageProps) {
 
           <h1 className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             <span>{route.origin?.name || "Origin"}</span>
-            <ArrowRight className="h-8 w-8 shrink-0 text-secondarymain" />
+            <ArrowRight className="h-8 w-8 shrink-0 text-white" />
             <span>{route.destination?.name || "Destination"}</span>
           </h1>
           <HeroBreadcrumb
@@ -111,8 +111,6 @@ export default async function RouteDetailPage({ params }: PageProps) {
               { label: route.title },
             ]}
           />
-          <p className="mt-4 text-lg text-white/75">{route.title}</p>
-
           <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium text-white/80">
             {route.transitTime && (
               <span className="inline-flex items-center gap-2">
@@ -176,8 +174,8 @@ export default async function RouteDetailPage({ params }: PageProps) {
           </div>
 
           {/* Rate card */}
-          <aside className="h-fit rounded-3xl bg-primarymain p-8 text-white shadow-xs lg:sticky lg:top-36">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-secondarymain">
+          <aside className="h-fit rounded-3xl bg-black p-8 text-white shadow-xs lg:sticky lg:top-36">
+            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white">
               <Wallet className="h-4 w-4" />
               Rate Card
             </p>

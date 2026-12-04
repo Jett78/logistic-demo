@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Route as RouteIcon } from "lucide-react";
 import { getRoutes } from "@/actions/route-action";
 import { getCoverageAreas } from "@/actions/coverage-area-action";
 import { getLogisticsCategories } from "@/actions/logistics-category-action";
@@ -60,14 +59,7 @@ export default async function RoutesPage({ searchParams }: RoutesPageProps) {
       <PageHero
         image={HERO_IMAGES.truck}
         breadcrumb="Routes"
-        eyebrow="Routes & Rates"
-        icon={RouteIcon}
-        title={
-          <>
-            Freight routes, <span className="text-secondarymain">clear rates</span>
-          </>
-        }
-        description="Published lanes with transit times and starting rates per kilogram. Final quotes are confirmed against your cargo's exact weight and dimensions."
+        title="Freight routes, clear rates"
       />
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">

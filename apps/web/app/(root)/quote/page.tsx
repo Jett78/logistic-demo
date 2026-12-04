@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ClipboardList, Clock3, PackageCheck, ShieldCheck } from "lucide-react";
+import { Clock3, PackageCheck, ShieldCheck } from "lucide-react";
 import { getCoverageAreas } from "@/actions/coverage-area-action";
 import { getLogisticsCategories } from "@/actions/logistics-category-action";
 import { getRouteBySlug } from "@/actions/route-action";
@@ -104,14 +104,7 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
       <PageHero
         image={HERO_IMAGES.plane}
         breadcrumb="Get a Quote"
-        eyebrow="Get a Quote"
-        icon={ClipboardList}
-        title={
-          <>
-            Tell us the lane, <span className="text-secondarymain">we&apos;ll price it</span>
-          </>
-        }
-        description="Domestic or international — fill in what you know and our team will come back with a clear quote. The more weight and dimension detail you give, the more accurate it is."
+        title="Tell us the lane, we'll price it"
       />
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
@@ -139,7 +132,7 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
                 </p>
               </div>
             ))}
-            <div className="rounded-3xl bg-primarymain p-6 text-white shadow-xs">
+            <div className="rounded-3xl bg-black p-6 text-white shadow-xs">
               <h3 className="font-bold">What happens next?</h3>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-white/70">
                 <li>We review your shipment details.</li>

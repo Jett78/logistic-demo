@@ -1,6 +1,5 @@
 import { getPageSeoForMetadata } from "@/actions/page-seo-action";
 import type { Metadata } from "next";
-import { Building2 } from "lucide-react";
 import StatsSection from "@/components/sections/about/stats-section";
 import StorySection from "@/components/sections/about/story-section";
 import FeaturesSection from "@/components/sections/about/features-section";
@@ -32,15 +31,7 @@ export default function AboutPage() {
       <PageHero
         image={HERO_IMAGES.warehouse}
         breadcrumb="About"
-        eyebrow="About Us"
-        icon={Building2}
-        title={
-          <>
-            One team for your cargo,{" "}
-            <span className="text-secondarymain">door to door</span>
-          </>
-        }
-        description="Domestic courier and cargo, international air and sea freight, in-house customs clearance and warehousing — coordinated from Kathmandu."
+        title="One team for your cargo, door to door"
       />
       <StorySection />
       <StatsSection />

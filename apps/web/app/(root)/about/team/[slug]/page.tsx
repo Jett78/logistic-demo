@@ -46,7 +46,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
         <div className="overflow-hidden rounded-3xl bg-white shadow-xs ring-1 ring-gray-950/5">
           <div className="grid gap-0 lg:grid-cols-2">
             {/* Profile Picture */}
-            <div className="relative order-1 flex items-center justify-center bg-linear-to-br from-primarymain to-primarymain/85 p-12 lg:order-2 lg:p-16">
+            <div className="relative order-1 flex items-center justify-center bg-black p-12 lg:order-2 lg:p-16">
               <div className="relative">
                 {member.avatar ? (
                   <Image

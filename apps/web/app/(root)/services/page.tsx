@@ -1,7 +1,6 @@
 import { getPageSeoForMetadata } from "@/actions/page-seo-action";
 import type { Metadata } from "next";
 import { getServices } from "@/actions/service-action";
-import { Container } from "lucide-react";
 import { ServiceCard } from "@/components/sections/service-card";
 import { PageHero } from "@/components/sections/page-hero";
 import { HERO_IMAGES } from "@/lib/site";
@@ -34,15 +33,7 @@ export default async function ServicesPage() {
       <PageHero
         image={HERO_IMAGES.containers}
         breadcrumb="Services"
-        eyebrow="Our Services"
-        icon={Container}
-        title={
-          <>
-            Services we offer to{" "}
-            <span className="text-secondarymain">our customers</span>
-          </>
-        }
-        description="Every service runs through the same network and the same tracking system — whether it's an envelope to Ilam or a container from Guangzhou."
+        title="Services we offer to our customers"
       />
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
