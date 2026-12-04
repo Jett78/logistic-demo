@@ -4,6 +4,7 @@ import { getServices } from "@/actions/service-action";
 import { Container } from "lucide-react";
 import { ServiceCard } from "@/components/sections/service-card";
 import { PageHero } from "@/components/sections/page-hero";
+import { HERO_IMAGES } from "@/lib/site";
 import ProcessSection from "@/components/sections/process-section";
 import CtaBand from "@/components/sections/cta-band";
 import NoData from "@/components/no-data";
@@ -31,6 +32,8 @@ export default async function ServicesPage() {
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
       <PageHero
+        image={HERO_IMAGES.containers}
+        breadcrumb="Services"
         eyebrow="Our Services"
         icon={Container}
         title={

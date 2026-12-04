@@ -8,6 +8,7 @@ import WhyChooseSection from "@/components/sections/about/why-choose-section";
 import TeamSection from "@/components/sections/about/team-section";
 import CTASection from "@/components/sections/about/cta-section";
 import { PageHero } from "@/components/sections/page-hero";
+import { HERO_IMAGES } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getPageSeoForMetadata("/about");
@@ -29,6 +30,8 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
       <PageHero
+        image={HERO_IMAGES.warehouse}
+        breadcrumb="About"
         eyebrow="About Us"
         icon={Building2}
         title={

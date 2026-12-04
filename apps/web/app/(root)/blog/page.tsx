@@ -4,6 +4,7 @@ import { BookOpen } from "lucide-react";
 import { getBlogs } from "@/actions/blog-action";
 import BlogList from "@/components/sections/blog-list";
 import { PageHero } from "@/components/sections/page-hero";
+import { HERO_IMAGES } from "@/lib/site";
 import CtaBand from "@/components/sections/cta-band";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,6 +29,8 @@ export default async function BlogPage() {
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
       <PageHero
+        image={HERO_IMAGES.plane}
+        breadcrumb="Blog"
         eyebrow="Blog"
         icon={BookOpen}
         title={

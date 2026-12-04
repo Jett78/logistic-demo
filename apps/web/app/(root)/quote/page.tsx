@@ -5,6 +5,7 @@ import { getLogisticsCategories } from "@/actions/logistics-category-action";
 import { getRouteBySlug } from "@/actions/route-action";
 import { getPageSeoForMetadata } from "@/actions/page-seo-action";
 import { PageHero } from "@/components/sections/page-hero";
+import { HERO_IMAGES } from "@/lib/site";
 import { QuoteForm, type QuotePrefill } from "@/components/forms/quote-form";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -101,6 +102,8 @@ export default async function QuotePage({ searchParams }: QuotePageProps) {
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
       <PageHero
+        image={HERO_IMAGES.plane}
+        breadcrumb="Get a Quote"
         eyebrow="Get a Quote"
         icon={ClipboardList}
         title={

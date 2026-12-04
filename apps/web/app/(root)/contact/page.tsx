@@ -4,6 +4,7 @@ import { MessagesSquare } from "lucide-react";
 import ContactInfo from "./contact-info";
 import ContactForm from "./contact-form";
 import { PageHero } from "@/components/sections/page-hero";
+import { HERO_IMAGES } from "@/lib/site";
 import { getCompanyProfile } from "@/actions/company-profile-action";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -42,6 +43,8 @@ const ContactPage = async () => {
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
       <PageHero
+        image={HERO_IMAGES.warehouse}
+        breadcrumb="Contact"
         eyebrow="Contact Us"
         icon={MessagesSquare}
         title={

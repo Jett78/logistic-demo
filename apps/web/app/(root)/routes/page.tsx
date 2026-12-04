@@ -6,6 +6,7 @@ import { getCoverageAreas } from "@/actions/coverage-area-action";
 import { getLogisticsCategories } from "@/actions/logistics-category-action";
 import { getPageSeoForMetadata } from "@/actions/page-seo-action";
 import { PageHero } from "@/components/sections/page-hero";
+import { HERO_IMAGES } from "@/lib/site";
 import { RouteCard } from "@/components/cards/route-card";
 import NoData from "@/components/no-data";
 import { RouteFilters } from "./route-filters";
@@ -57,6 +58,8 @@ export default async function RoutesPage({ searchParams }: RoutesPageProps) {
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
       <PageHero
+        image={HERO_IMAGES.truck}
+        breadcrumb="Routes"
         eyebrow="Routes & Rates"
         icon={RouteIcon}
         title={

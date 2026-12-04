@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import {
-  ArrowLeft,
   ArrowRight,
   BadgeCheck,
   Check,
@@ -13,6 +13,17 @@ import {
 } from "lucide-react";
 import { getRouteBySlug, getSimilarRoutes } from "@/actions/route-action";
 import { RouteCard, MODE_LABELS, formatMoney } from "@/components/cards/route-card";
+import { HeroBreadcrumb } from "@/components/sections/page-hero";
+import { HERO_IMAGES } from "@/lib/site";
+
+/** Hero photo per transport mode, from the shared site imagery. */
+const ROUTE_HERO_IMAGES: Record<string, string> = {
+  AIR: HERO_IMAGES.plane,
+  SEA: HERO_IMAGES.containers,
+  MULTIMODAL: HERO_IMAGES.containers,
+  ROAD: HERO_IMAGES.truck,
+  COURIER: HERO_IMAGES.truck,
+};
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -59,26 +70,19 @@ export default async function RouteDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-primarymain pt-36 pb-16 sm:pt-44 sm:pb-20">
-        <div
-          className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, white 1.5px, transparent 0)",
-            backgroundSize: "32px 32px",
-          }}
+      {/* Hero — photo + brand gradient, centred title and breadcrumb */}
+      <section className="relative flex min-h-[340px] items-center overflow-hidden bg-primarymain pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
+        <Image
+          src={ROUTE_HERO_IMAGES[route.mode] || HERO_IMAGES.containers}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/routes"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition-colors hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            All Routes
-          </Link>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="absolute inset-0 bg-linear-to-r from-primarymain via-primarymain/70 to-primarymain/25" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white ring-1 ring-inset ring-white/15">
               {MODE_LABELS[route.mode] || route.mode}
             </span>
@@ -95,14 +99,21 @@ export default async function RouteDetailPage({ params }: PageProps) {
             )}
           </div>
 
-          <h1 className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             <span>{route.origin?.name || "Origin"}</span>
             <ArrowRight className="h-8 w-8 shrink-0 text-secondarymain" />
             <span>{route.destination?.name || "Destination"}</span>
           </h1>
-          <p className="mt-3 text-lg text-white/65">{route.title}</p>
+          <HeroBreadcrumb
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Routes", href: "/routes" },
+              { label: route.title },
+            ]}
+          />
+          <p className="mt-4 text-lg text-white/75">{route.title}</p>
 
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-white/80">
+          <div className="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-medium text-white/80">
             {route.transitTime && (
               <span className="inline-flex items-center gap-2">
                 <Clock className="h-4 w-4 text-secondarymain" />

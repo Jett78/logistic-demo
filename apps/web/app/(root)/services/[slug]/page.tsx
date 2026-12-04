@@ -2,10 +2,12 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { getServices, getServiceBySlug } from "@/actions/service-action";
 import { formatPrice } from "@/lib/utils";
 import { ServiceCard } from "@/components/sections/service-card";
+import { HeroBreadcrumb } from "@/components/sections/page-hero";
+import { HERO_IMAGES } from "@/lib/site";
 import ProcessSection from "@/components/sections/process-section";
 
 interface PageProps {
@@ -55,64 +57,51 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-primarymain pt-36 pb-16 sm:pt-44 sm:pb-20">
-        {service.imageKey && (
-          <div className="absolute inset-0">
-            <Image
-              src={service.imageKey}
-              alt={service.name}
-              fill
-              className="object-cover opacity-20"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-primarymain via-primarymain/80 to-primarymain/60" />
-          </div>
-        )}
-        <div
-          className="absolute inset-0 opacity-[0.05]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, white 1.5px, transparent 0)",
-            backgroundSize: "32px 32px",
-          }}
+      {/* Hero — photo + brand gradient, centred title and breadcrumb */}
+      <section className="relative flex min-h-[340px] items-center overflow-hidden bg-primarymain pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
+        <Image
+          src={service.imageKey || HERO_IMAGES.containers}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
         />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition-colors hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to Services
-          </Link>
-
-          <div className="mt-8 max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
-              Our Service
+        <div className="absolute inset-0 bg-linear-to-r from-primarymain via-primarymain/70 to-primarymain/25" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
+            Our Service
+          </p>
+          <h1 className="mx-auto mt-4 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            {service.name}
+          </h1>
+          <HeroBreadcrumb
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/services" },
+              { label: service.name },
+            ]}
+          />
+          {service.shortDescription && (
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/80">
+              {stripHtml(service.shortDescription)}
             </p>
-            <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-              {service.name}
-            </h1>
-            {service.shortDescription && (
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">
-                {stripHtml(service.shortDescription)}
-              </p>
-            )}
-            {price ? (
-              <div className="mt-8 inline-flex items-baseline gap-3 rounded-2xl bg-white/10 px-6 py-4 ring-1 ring-inset ring-white/15">
-                <span className="text-sm font-medium text-white/60">
-                  Starting from
+          )}
+          {price ? (
+            <div className="mt-8 inline-flex items-baseline gap-3 rounded-2xl bg-white/10 px-6 py-4 ring-1 ring-inset ring-white/15">
+              <span className="text-sm font-medium text-white/60">
+                Starting from
+              </span>
+              <span className="text-3xl font-extrabold text-white">
+                {formatPrice(price)}
+              </span>
+              {service.offerPrice && service.price ? (
+                <span className="text-base text-white/45 line-through">
+                  {formatPrice(service.price)}
                 </span>
-                <span className="text-3xl font-extrabold text-white">
-                  {formatPrice(price)}
-                </span>
-                {service.offerPrice && service.price ? (
-                  <span className="text-base text-white/45 line-through">
-                    {formatPrice(service.price)}
-                  </span>
-                ) : null}
-              </div>
-            ) : null}
-          </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </section>
 

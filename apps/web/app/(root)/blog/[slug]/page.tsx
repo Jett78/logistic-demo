@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { getBlogBySlug, getAllBlogSlugs } from "@/actions/blog-action";
-import BackButton from "@/components/buttons/back-button";
 import SocialShare from "@/components/buttons/social-share-button";
+import { HeroBreadcrumb } from "@/components/sections/page-hero";
+import { HERO_IMAGES } from "@/lib/site";
 import type { Metadata } from "next";
 import type { BlogPostPageProps } from "@/types/components";
 import Image from "next/image";
@@ -76,29 +77,43 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <article className="min-h-screen bg-background">
-      {/* Hero */}
-      <div className="relative bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(249,115,22,0.14),transparent)]" />
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative">
-          <BackButton />
-
-          <div className="mt-8 flex items-center gap-3 text-sm text-white/70">
+      {/* Hero — photo + brand gradient, centred title and breadcrumb */}
+      <div className="relative flex min-h-[340px] items-center overflow-hidden bg-primarymain pt-20 pb-12 sm:min-h-[380px] sm:pt-32 sm:pb-14">
+        <Image
+          src={imageUrl || HERO_IMAGES.containers}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-primarymain via-primarymain/70 to-primarymain/25" />
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative w-full text-center">
+          <div className="flex items-center justify-center gap-3 text-sm text-white/75">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5" />
               {formatDate(blog.createdAt)}
             </span>
-            <span className="h-1 w-1 rounded-full bg-white/30" />
+            <span className="h-1 w-1 rounded-full bg-white/40" />
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5" />
               {readTime(blog.description || "")}
             </span>
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {blog.title}
           </h1>
 
-          <div className="mt-6">
+          <HeroBreadcrumb
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Blog", href: "/blog" },
+              { label: blog.title },
+            ]}
+          />
+
+          <div className="mt-6 flex justify-center">
             <SocialShare slug={blog.slug} title={blog.title} />
           </div>
         </div>
